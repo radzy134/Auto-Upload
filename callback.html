@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Authorization</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;line-height:1.5}
+textarea{width:100%;height:110px;font-size:14px;padding:8px;box-sizing:border-box}button{padding:10px 16px;font-size:16px;margin-top:8px}</style></head>
+<body>
+<h1>Authorization complete</h1>
+<p id="msg"></p>
+<textarea id="code" readonly style="display:none"></textarea>
+<button id="copy" style="display:none">Copy code</button>
+<p id="hint" style="display:none">Send this to the bot: <b>.tiktok code</b> followed by the code above.</p>
+<script>
+var p = new URLSearchParams(location.search);
+var code = p.get('code'), err = p.get('error_description') || p.get('error');
+var msg = document.getElementById('msg');
+if (code) {
+  msg.textContent = 'Copy the code below.';
+  var ta = document.getElementById('code'); ta.value = code; ta.style.display = 'block';
+  var b = document.getElementById('copy'); b.style.display = 'inline-block';
+  document.getElementById('hint').style.display = 'block';
+  b.onclick = function () { ta.select(); try { navigator.clipboard.writeText(code); } catch (e) { document.execCommand('copy'); } b.textContent = 'Copied'; };
+} else {
+  msg.textContent = err ? 'Authorization failed: ' + err : 'No authorization code found.';
+}
+</script>
+</body></html>
